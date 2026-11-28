@@ -59,3 +59,12 @@ class ScrapedArticleResponse(BaseModel):
 
 class ScrapedArticleStatusUpdate(BaseModel):
     status: Literal["approved", "rejected"]
+
+
+class ScrapedArticleUpdate(BaseModel):
+    title: str | None = None
+    excerpt: str | None = None
+    content: str | None = None
+    category: str | None = None
+    image_url: str | None = None
+    status: ScrapedArticleStatus | None = None

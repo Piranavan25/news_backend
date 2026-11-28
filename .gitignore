@@ -1,22 +1,44 @@
+# ==========================================
 # Environment variables and secrets
+# ==========================================
 .env
 .env.*
 !.env.example
+.env.local
+.env*.local
 
-# Virtual environments
+# ==========================================
+# Python backend
+# ==========================================
 .venv/
 **/.venv/
-
-# Python cache
 __pycache__/
 **/__pycache__/
 *.py[cod]
-
-# Test and tooling caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
-# IDE
+# ==========================================
+# Next.js admin UI (node_modules & builds)
+# ==========================================
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+build/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# ==========================================
+# IDE & System
+# ==========================================
 .vscode/
 .idea/
+.DS_Store

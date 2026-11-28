@@ -1,0 +1,78 @@
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+}
+
+.primary::before { background: var(--accent-primary); }
+.success::before { background: var(--success); }
+.warning::before { background: var(--warning); }
+.danger::before { background: var(--danger); }
+.info::before { background: var(--info); }
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.iconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.primary .iconWrapper { background: var(--accent-light); color: var(--accent-primary); }
+.success .iconWrapper { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+.warning .iconWrapper { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+.danger .iconWrapper { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+.info .iconWrapper { background: rgba(59, 130, 246, 0.1); color: var(--info); }
+
+.content { flex: 1; }
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.trend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.up { color: var(--success); }
+.down { color: var(--danger); }

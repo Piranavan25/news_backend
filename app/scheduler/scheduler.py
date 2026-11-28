@@ -139,8 +139,19 @@ class ScrapingScheduler:
 
         return await self._execute_scraping("Manual scraping")
 
+    async def run_source_scraping(self, source_id):
+        if self.is_shutting_down:
+            raise RuntimeError("Application is shutting down.")
 
-    async def _execute_scraping(self, job_name: str):
+        if self.job_lock.locked():
+            raise RuntimeError("A scraping job is already running.")
+
+        return await self._execute_scraping(
+            f"Manual scraping ({source_id})",
+            source_id=source_id,
+        )
+
+    async def _execute_scraping(self, job_name: str, source_id=None):
         if self.is_shutting_down:
             logger.warning(
                 "Cannot start %s: scheduler is shutting down.",
@@ -177,7 +188,13 @@ class ScrapingScheduler:
                     http_client=http_client,
                 )
 
-                result = await service.scrape_all_sources()
+                if source_id is not None:
+                    source = await source_repository.get_source_by_id(source_id)
+                    if source is None:
+                        raise LookupError("News source not found")
+                    result = await service.scrape_source(source)
+                else:
+                    result = await service.scrape_all_sources()
 
                 logger.info("%s completed: %s", job_name, result)
 
